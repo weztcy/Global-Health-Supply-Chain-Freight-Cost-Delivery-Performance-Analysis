@@ -70,7 +70,7 @@ The analysis follows the 10-stage Data Analytics workflow, with complete technic
 
 ## Data Cleaning
 
-Non-destructive data cleaning was executed in [script/analysis.py](script/analysis.py) to retain all `10,324` source records while resolving mixed text-numeric fields, heterogeneous date formats, and structured missingness without distorting financial totals.
+Non-destructive data cleaning was executed in [scripts/analysis.py](scripts/analysis.py) to retain all `10,324` source records while resolving mixed text-numeric fields, heterogeneous date formats, and structured missingness without distorting financial totals.
 
 | Issue Identified | Scope / Volume | Cleaning Action | Validation Outcome |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Transformation sequence:
 2. Extract calendar dimensions (`delivered_year`, `delivered_quarter`, `delivered_month`) and tag partial 2015 coverage (`is_partial_year_2015`).
 3. Aggregate commodity value, quantity, insurance, and line counts by `asn_dn_num` (`7,030` groups) and attach shipment totals back to line items for proportional `allocated_freight_usd`.
 4. Build [Supply_Chain_Shipments_Aggregated_transformed.csv](dataset/Supply_Chain_Shipments_Aggregated_transformed.csv) using `first_line_designation == True` attributes and compute safe zero-guarded efficiency ratios (`freight_pct_of_value`, `freight_per_kg_usd`).
-5. Reconcile raw, shipment-level, and allocated line-item sums to `$0.00` variance in [analysis_summary.json](script/outputs/analysis_summary.json).
+5. Reconcile raw, shipment-level, and allocated line-item sums to `$0.00` variance in [analysis_summary.json](scripts/outputs/analysis_summary.json).
 
 ## Statistical Analysis
 
@@ -120,7 +120,7 @@ Because all monetary and physical variables exhibit severe right-skewness (`skew
 | Spearman Rank ($\rho$) | `shipment_weight_kg` vs. `shipment_freight_usd` | 6,174 | $\rho = 0.7423$ | $< 10^{-300}$ | Strong positive monotonic correlation |
 | Spearman Rank ($\rho$) | `shipment_total_value_usd` vs. `shipment_freight_usd` | 6,198 | $\rho = 0.7091$ | $< 10^{-300}$ | Strong positive monotonic correlation |
 
-Representative verification code from [script/analysis.py](script/analysis.py):
+Representative verification code from [scripts/analysis.py](scripts/analysis.py):
 
 ```python
 known_modes = ["Air", "Truck", "Air Charter", "Ocean"]
@@ -175,10 +175,10 @@ flowchart LR
     I --> J["Next.js + Recharts Dashboard"]
 ```
 
-1. **Extract & Profile:** [script/analysis.py](script/analysis.py) ingests `Supply_Chain_Shipment_Pricing_Dataset.csv` and profiles missingness, duplicates, and primary-key uniqueness.
+1. **Extract & Profile:** [scripts/analysis.py](scripts/analysis.py) ingests `Supply_Chain_Shipment_Pricing_Dataset.csv` and profiles missingness, duplicates, and primary-key uniqueness.
 2. **Clean & Standardize:** Column names, mixed date formats, and text/cross-reference freight and weight columns are parsed into explicit numeric and status columns (`_cleaned.csv`).
 3. **Transform & Aggregate:** Line-item records are enriched with schedule deltas and aggregated by `asn_dn_num` into the `7,030`-row shipment table (`_transformed.csv` files).
-4. **Statistical Testing & Export:** Non-parametric hypothesis tests and reconciled KPI breakdowns are serialized to [analysis_summary.json](script/outputs/analysis_summary.json).
+4. **Statistical Testing & Export:** Non-parametric hypothesis tests and reconciled KPI breakdowns are serialized to [analysis_summary.json](scripts/outputs/analysis_summary.json).
 5. **API & Dashboard Serving:** [main.py](dashboard/python/backend/main.py) caches the transformed CSVs and exposes filtered `/api/dashboard`, `/api/shipments`, and `/api/shipments/export` endpoints consumed by the Next.js frontend.
 
 ## Dashboard
@@ -340,10 +340,10 @@ All data cleaning, dual-grain transformations, statistical hypothesis tests, API
 
 1. **Install Python dependencies and execute the analytical pipeline:**
    ```powershell
-   pip install -r script/requirements.txt
-   python script/analysis.py
+   pip install -r scripts/requirements.txt
+   python scripts/analysis.py
    ```
-   This generates the cleaned and transformed CSVs in `dataset/` along with reconciled metrics in `script/outputs/analysis_summary.json`.
+   This generates the cleaned and transformed CSVs in `dataset/` along with reconciled metrics in `scripts/outputs/analysis_summary.json`.
 
 2. **Start the FastAPI analytical backend (`http://127.0.0.1:8000`) and run API tests:**
    ```powershell
@@ -366,7 +366,7 @@ Contributions to enhance analytical modules, extend corridor visualizations, or 
 1. Fork the repository.
 2. Create a feature branch for your change (`git checkout -b feat/your-feature`).
 3. Make your changes while preserving dataset reconciliation integrity.
-4. Validate or test the changes (`python script/analysis.py`, backend `pytest`, and `npm run build`).
+4. Validate or test the changes (`python scripts/analysis.py`, backend `pytest`, and `npm run build`).
 5. Commit and push the branch to your fork.
 6. Open a pull request with a clear explanation of the changes.
 

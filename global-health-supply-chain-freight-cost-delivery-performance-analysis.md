@@ -350,11 +350,11 @@
   },
   "dataAnalyticsSupportingFiles": [
     {
-      "name": "script/analysis.py",
+      "name": "scripts/analysis.py",
       "format": "PY"
     },
     {
-      "name": "script/outputs/analysis_summary.json",
+      "name": "scripts/outputs/analysis_summary.json",
       "format": "JSON"
     },
     {

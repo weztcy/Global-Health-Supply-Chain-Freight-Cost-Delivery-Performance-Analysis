@@ -20,7 +20,7 @@ from fastapi.responses import StreamingResponse
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DATASET_DIR = PROJECT_ROOT / "dataset"
-SUMMARY_JSON = PROJECT_ROOT / "script" / "outputs" / "analysis_summary.json"
+SUMMARY_JSON = PROJECT_ROOT / "scripts" / "outputs" / "analysis_summary.json"
 SHIPMENT_CSV = DATASET_DIR / "Supply_Chain_Shipments_Aggregated_transformed.csv"
 LINE_CSV = DATASET_DIR / "Supply_Chain_Shipment_Pricing_Dataset_transformed.csv"
 
@@ -41,7 +41,7 @@ app.add_middleware(
 @lru_cache(maxsize=1)
 def load_data() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     if not SHIPMENT_CSV.exists() or not LINE_CSV.exists() or not SUMMARY_JSON.exists():
-        raise FileNotFoundError("Transformed datasets or analysis_summary.json not found. Run script/analysis.py first.")
+        raise FileNotFoundError("Transformed datasets or analysis_summary.json not found. Run scripts/analysis.py first.")
     ship_df = pd.read_csv(SHIPMENT_CSV, low_memory=False)
     line_df = pd.read_csv(LINE_CSV, low_memory=False)
     with open(SUMMARY_JSON, encoding="utf-8") as f:
