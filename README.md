@@ -205,7 +205,6 @@ The full-page executive overview (`Ringkasan` tab) organizes six high-contrast K
 - **Dashboard Backend API:** [dashboard/python/backend/main.py](dashboard/python/backend/main.py)
 - **Dashboard Frontend Application:** [dashboard/python/frontend/src/app/page.tsx](dashboard/python/frontend/src/app/page.tsx)
 - **API Automated Test Suite:** [dashboard/python/backend/test_api.py](dashboard/python/backend/test_api.py)
-- **Headless Capture Script:** [script/capture_dashboard.mjs](script/capture_dashboard.mjs)
 
 ## Data Visualizations
 
